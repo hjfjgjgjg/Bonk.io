@@ -1,0 +1,34 @@
+// Simple Bonk.io game client
+const fetch = require('node-fetch');
+
+class BonkIOClient {
+  constructor() {
+    this.gameUrl = 'https://bonk.io';
+    this.session = null;
+  }
+
+  async connect() {
+    try {
+      const response = await fetch(this.gameUrl);
+      console.log('Connected to Bonk.io');
+      this.session = response;
+      return true;
+    } catch (error) {
+      console.error('Failed to connect:', error);
+      return false;
+    }
+  }
+
+  async getGameStatus() {
+    if (!this.session) {
+      throw new Error('Not connected. Call connect() first.');
+    }
+    return this.session;
+  }
+}
+
+// Usage
+const client = new BonkIOClient();
+client.connect().then(() => {
+  console.log('Bonk.io client ready');
+});
